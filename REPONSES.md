@@ -68,3 +68,12 @@ Un if (rs.next()) suffit donc : vrai si le compte existe, sinon on renvoie null.
 **14.** Avec SUM, c'est MySQL qui calcule et il ne renvoie que le résultat.
 On évite de transférer tous les comptes et de les charger en mémoire,
 ce qui est plus rapide quand la table est grande.
+
+## Partie 6
+
+**15.** Avec solde = solde + 50000, MySQL lit et modifie le solde en une seule
+requête. Si on lit le solde en Java puis qu'on l'écrit, un autre programme peut
+le modifier entre les deux, et sa modification serait perdue.
+
+**16.** Sans WHERE, tous les comptes recevraient le bonus, pas seulement les PRM.
+La méthode aurait renvoyé 5 au lieu de 2.

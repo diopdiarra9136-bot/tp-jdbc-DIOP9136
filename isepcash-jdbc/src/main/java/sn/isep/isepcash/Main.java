@@ -29,4 +29,13 @@ public class Main {
             System.out.println(e.getClass().getName() + " : " + e.getMessage());
         }
     }
+            System.out.println("Depot sur 761010101 : "
+                + gestion.deposer("761010101", 50000) + " ligne(s)");
+        System.out.println("Depot sur 700000000 : "
+                + gestion.deposer("700000000", 50000) + " ligne(s)");
+        System.out.println("Nouveau titulaire : "
+                + gestion.changerTitulaire("701234500", "Fatou Sarr Diallo") + " ligne(s)");
+        System.out.println("Bonus PRM : "
+                + gestion.bonusParType("PRM", 1000) + " ligne(s)");
+        gestion.lister().forEach(System.out::println);
 }
