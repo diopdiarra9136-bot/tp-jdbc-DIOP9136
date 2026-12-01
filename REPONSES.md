@@ -44,3 +44,15 @@ Sans cette ligne, au deuxième lancement, CREATE TABLE échoue avec l'erreur
 **9.** colonnes() utilise executeQuery car SHOW COLUMNS renvoie des lignes,
 qu'on lit dans un ResultSet. executeUpdate renvoie seulement un nombre de
 lignes touchées.
+
+## Partie 4
+
+**10.** Le doublon provoque une java.sql.SQLIntegrityConstraintViolationException :
+`Duplicate entry '771234567' for key 'compte.PRIMARY'`.
+numero est la clé primaire : MySQL refuse deux comptes avec le même numéro.
+
+**11.** L'ajout de Ndeye N'Diaye échoue avec une erreur de syntaxe SQL
+(SQLSyntaxErrorException) :
+`You have an error in your SQL syntax; ... near 'Diaye', 'STD', 0)' at line 1`.
+L'apostrophe de N'Diaye ferme la chaîne SQL trop tôt : MySQL lit la suite
+comme du code SQL.
