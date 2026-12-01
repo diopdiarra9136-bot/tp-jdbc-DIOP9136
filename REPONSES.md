@@ -17,3 +17,21 @@ l'aie écrite. C'est une dépendance transitive : mysql-connector-j en a besoin
 **4.** Le dossier target contient les fichiers générés par Maven, notamment
 les classes compilées (target/classes). On ne le pousse pas sur GitHub car
 il peut être reconstruit à partir du code source.
+
+
+
+## Partie 2
+
+**5.** Message obtenu avec un mauvais mot de passe :
+(`java.sql.SQLException: Access denied for user 'isep'@'localhost' (using password: YES)`
+MySQL refuse la connexion, donc getConnection lève une SQLException.")
+
+**6.** Sans la dépendance mysql-connector-j, j'obtiens :
+`java.sql.SQLException: No suitable driver found for jdbc:mysql://localhost:3306/isepcash?allowPublicKeyRetrieval=true&useSSL=false`
+Le code compile car il utilise seulement java.sql, mais à l'exécution
+DriverManager ne trouve aucun pilote pour une URL jdbc:mysql.
+
+
+**7.** Tout ce qui est poussé sur GitHub peut être lu, surtout dans un dépôt
+public. Le mot de passe reste aussi dans l'historique, même si on le supprime
+ensuite. Quelqu'un pourrait l'utiliser pour accéder à la base.
