@@ -56,3 +56,15 @@ numero est la clé primaire : MySQL refuse deux comptes avec le même numéro.
 `You have an error in your SQL syntax; ... near 'Diaye', 'STD', 0)' at line 1`.
 L'apostrophe de N'Diaye ferme la chaîne SQL trop tôt : MySQL lit la suite
 comme du code SQL.
+
+## Partie 5
+
+**12.** Sans rs.next(), le curseur est placé avant la première ligne :
+rs.getString("numero") lève une SQLException ("Before start of result set").
+
+**13.** numero est la clé primaire : la requête renvoie au maximum une ligne.
+Un if (rs.next()) suffit donc : vrai si le compte existe, sinon on renvoie null.
+
+**14.** Avec SUM, c'est MySQL qui calcule et il ne renvoie que le résultat.
+On évite de transférer tous les comptes et de les charger en mémoire,
+ce qui est plus rapide quand la table est grande.
