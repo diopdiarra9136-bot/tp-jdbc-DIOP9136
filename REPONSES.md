@@ -77,3 +77,25 @@ le modifier entre les deux, et sa modification serait perdue.
 
 **16.** Sans WHERE, tous les comptes recevraient le bonus, pas seulement les PRM.
 La méthode aurait renvoyé 5 au lieu de 2.
+
+
+## Partie 7
+
+**17.** DELETE FROM compte supprime les lignes (toutes si aucun WHERE) mais
+garde la table et sa structure ; on peut le filtrer avec WHERE. TRUNCATE TABLE
+vide la table d'un coup, plus vite, sans WHERE. DROP TABLE supprime la table
+elle-même, structure comprise.
+
+**18.** J'exécute d'abord un SELECT avec le même WHERE, pour voir quelles lignes
+seraient supprimées avant de lancer le DELETE.
+
+
+## Partie 7
+
+**17.** DELETE FROM compte supprime les lignes (toutes si aucun WHERE) mais
+garde la table et sa structure ; on peut le filtrer avec WHERE. TRUNCATE TABLE
+vide la table d'un coup, plus vite, sans WHERE. DROP TABLE supprime la table
+elle-même, structure comprise.
+
+**18.** J'exécute d'abord un SELECT avec le même WHERE, pour voir quelles lignes
+seraient supprimées avant de lancer le DELETE.

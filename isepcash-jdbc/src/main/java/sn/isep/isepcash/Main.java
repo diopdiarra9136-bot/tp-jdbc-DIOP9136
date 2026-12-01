@@ -28,8 +28,8 @@ public class Main {
         } catch (SQLException e) {
             System.out.println(e.getClass().getName() + " : " + e.getMessage());
         }
-    }
-            System.out.println("Depot sur 761010101 : "
+
+        System.out.println("Depot sur 761010101 : "
                 + gestion.deposer("761010101", 50000) + " ligne(s)");
         System.out.println("Depot sur 700000000 : "
                 + gestion.deposer("700000000", 50000) + " ligne(s)");
@@ -38,4 +38,12 @@ public class Main {
         System.out.println("Bonus PRM : "
                 + gestion.bonusParType("PRM", 1000) + " ligne(s)");
         gestion.lister().forEach(System.out::println);
+        System.out.println("Suppression 751112222 : "
+                + gestion.supprimer("751112222") + " ligne(s)");
+        System.out.println("Suppression 751112222 : "
+                + gestion.supprimer("751112222") + " ligne(s)");
+        gestion.deposer("701234500", -15000);
+        System.out.println("Soldes nuls supprimes : " + gestion.supprimerSoldesNuls());
+        gestion.lister().forEach(System.out::println);
+    }
 }
