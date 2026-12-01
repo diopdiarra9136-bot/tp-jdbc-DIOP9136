@@ -99,3 +99,34 @@ elle-même, structure comprise.
 
 **18.** J'exécute d'abord un SELECT avec le même WHERE, pour voir quelles lignes
 seraient supprimées avant de lancer le DELETE.
+
+
+## Partie 8
+
+**19.** Les comptes existaient avant l'ajout de ville : MySQL remplit les lignes
+existantes avec la valeur par défaut 'Dakar'. La colonne courriel n'a ni NOT NULL
+ni valeur par défaut, donc elle vaut NULL.
+
+**20.** MySQL refuse la modification avec une erreur du type "Data too long for
+column 'titulaire'", car des titulaires ont plus de 5 caractères. C'est une
+protection : on ne perd pas de données par erreur.
+
+**21.** lister() fonctionne encore car la requête SELECT étoile ne dépend pas de
+courriel, et la classe Compte lit seulement numero, titulaire, type et solde.
+Si on supprimait la colonne solde, rs.getLong("solde") échouerait, ainsi que
+l'INSERT, les UPDATE de solde et les statistiques.
+
+## Partie 8
+
+**19.** Les comptes existaient avant l'ajout de ville : MySQL remplit les lignes
+existantes avec la valeur par défaut 'Dakar'. La colonne courriel n'a ni NOT NULL
+ni valeur par défaut, donc elle vaut NULL.
+
+**20.** MySQL refuse la modification avec une erreur du type "Data too long for
+column 'titulaire'", car des titulaires ont plus de 5 caractères. C'est une
+protection : on ne perd pas de données par erreur.
+
+**21.** lister() fonctionne encore car la requête SELECT étoile ne dépend pas de
+courriel, et la classe Compte lit seulement numero, titulaire, type et solde.
+Si on supprimait la colonne solde, rs.getLong("solde") échouerait, ainsi que
+l'INSERT, les UPDATE de solde et les statistiques.
