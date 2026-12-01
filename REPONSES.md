@@ -35,3 +35,12 @@ DriverManager ne trouve aucun pilote pour une URL jdbc:mysql.
 **7.** Tout ce qui est poussé sur GitHub peut être lu, surtout dans un dépôt
 public. Le mot de passe reste aussi dans l'historique, même si on le supprime
 ensuite. Quelqu'un pourrait l'utiliser pour accéder à la base.
+## Partie 3
+
+**8.** DROP TABLE IF EXISTS supprime l'ancienne table avant de la recréer.
+Sans cette ligne, au deuxième lancement, CREATE TABLE échoue avec l'erreur
+"Table 'compte' already exists".
+
+**9.** colonnes() utilise executeQuery car SHOW COLUMNS renvoie des lignes,
+qu'on lit dans un ResultSet. executeUpdate renvoie seulement un nombre de
+lignes touchées.
